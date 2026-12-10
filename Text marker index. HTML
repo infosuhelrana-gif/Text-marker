@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STYLE MARKA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d20;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:22px;background:linear-gradient(120deg,#101d48,#172d68);border-bottom:2px solid #00eaff}
+header h1{margin:0;color:#00eaff;letter-spacing:3px}
+header p{color:#bdc9e8}
+.container{max-width:950px;margin:auto;padding:14px}
+.panel{background:#111a35;border:1px solid #263b70;border-radius:14px;padding:16px;margin-bottom:15px}
+h2{font-size:19px;color:#00eaff;margin-top:0}
+label{display:block;margin:12px 0 6px;color:#cbd8ff}
+input,select,textarea{width:100%;padding:11px;background:#080f27;color:white;border:1px solid #344b80;border-radius:8px}
+textarea{min-height:80px}
+button{padding:10px 13px;border:0;border-radius:8px;cursor:pointer;font-weight:bold;background:#00cce8;color:#061326}
+.secondary{background:#263b70;color:white}
+.pink{background:#e64cba;color:white}
+.gold{background:#f5bd45;color:#211500}
+.danger{background:#e84c5c;color:white}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.preview{min-height:150px;background:#080d20;border:1px dashed #536ba6;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;text-align:center;margin-top:12px}
+#previewText{font-size:35px;font-weight:bold;overflow-wrap:anywhere;white-space:pre-wrap}
+.buttons,.colors,.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.colorBtn{width:30px;height:30px;border-radius:50%;border:2px solid white;padding:0}
+.tabs button{flex:1;min-width:75px}
+.symbolGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:12px}
+.symbolItem{background:#202d50;border:1px solid #344b80;color:white;border-radius:8px;padding:10px 3px;text-align:center;font-size:24px;cursor:pointer}
+.symbolItem small{display:block;font-size:9px;color:#b9c9f3}
+.savedItem{padding:12px;background:#202d50;border-radius:9px;margin:8px 0;overflow-wrap:anywhere}
+.muted{color:#a9b9df;font-size:12px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.symbolGrid{grid-template-columns:repeat(5,1fr)}#previewText{font-size:29px}}
+</style>
+</head>
+<body>
+<header>
+<h1>✦ STYLE MARKA ✦</h1>
+<p>Stylish Text Maker • Emoji • Symbols • Colors</p>
+</header>
+<div class="container">
+
+<section class="panel">
+<h2>✍️ Text Maker</h2>
+<label>তোমার লেখা লিখো</label>
+<textarea id="mainText" oninput="updatePreview()">SUHEL RANA</textarea>
+
+<label>Font Style</label>
+<select id="fontStyle" onchange="updatePreview()">
+<option value="normal">Normal</option>
+<option value="bold">Bold</option>
+<option value="italic">Italic</option>
+<option value="bolditalic">Bold Italic</option>
+<option value="fraktur">Blackletter / Gothic</option>
+<option value="frakturBold">Bold Blackletter</option>
+<option value="double">Double Struck</option>
+<option value="script">Script</option>
+<option value="mono">Monospace</option>
+<option value="circled">Circled Letters</option>
+<option value="squared">Squared Letters</option>
+</select>
+
+<div class="grid2">
+<div><label>Font Size</label><input type="range" id="fontSize" min="12" max="85" value="35" oninput="updatePreview()"></div>
+<div><label>Rotation</label><input type="range" id="rotation" min="-180" max="180" value="0" oninput="updatePreview()"></div>
+</div>
+
+<div class="grid2">
+<div><label>Text Color</label><input type="color" id="textColor" value="#00eaff" oninput="updatePreview()"></div>
+<div><label>Background Color</label><input type="color" id="bgColor" value="#080d20" oninput="updatePreview()"></div>
+</div>
+
+<label>Color Style</label>
+<select id="colorMode" onchange="updatePreview()">
+<option value="solid">Single Color</option>
+<option value="gradient">Gradient</option>
+<option value="rainbow">Rainbow</option>
+</select>
+<label>Gradient Second Color</label>
+<input type="color" id="secondColor" value="#ff00bb" oninput="updatePreview()">
+
+<label>Quick Colors</label>
+<div class="colors">
+<button class="colorBtn" style="background:red" onclick="pickColor('#ff3333')"></button>
+<button class="colorBtn" style="background:blue" onclick="pickColor('#0066ff')"></button>
+<button class="colorBtn" style="background:purple" onclick="pickColor('#b45cff')"></button>
+<button class="colorBtn" style="background:green" onclick="pickColor('#00dd77')"></button>
+<button class="colorBtn" style="background:yellow" onclick="pickColor('#ffcc00')"></button>
+<button class="colorBtn" style="background:pink" onclick="pickColor('#ff66aa')"></button>
+<button class="colorBtn" style="background:white" onclick="pickColor('#ffffff')"></button>
+</div>
+
+<div class="grid2">
+<div><label>Shadow</label>
+<select id="shadow" onchange="updatePreview()">
+<option value="none">None</option>
+<option value="0 0 8px #00eaff">Neon Blue</option>
+<option value="0 0 10px #ff00bb">Pink Glow</option>
+<option value="3px 3px 0 #555">3D Shadow</option>
+<option value="2px 3px 5px black">Dark Shadow</option>
+</select></div>
+<div><label>Outline</label>
+<select id="outline" onchange="updatePreview()">
+<option value="none">None</option>
+<option value="1px #ffffff">White</option>
+<option value="1px #ff3333">Red</option>
+<option value="2px #00eaff">Cyan</option>
+<option value="2px #000000">Black</option>
+</select></div>
+</div>
+
+<div class="preview" id="previewBox"><div id="previewText">SUHEL RANA</div></div>
+<div class="buttons">
+<button onclick="copyText()">📋 Copy</button>
+<button class="pink" onclick="saveFavorite()">❤️ Save</button>
+<button class="gold" onclick="downloadSVG()">⬇ Download SVG</button>
+<button class="secondary" onclick="shareText()">↗ Share</button>
+</div>
+<p class="muted">Saved designs এই ব্রাউজারেই থাকবে।</p>
+</section>
+
+<section class="panel">
+<h2>✨ Symbols & Emojis</h2>
+<input id="symbolSearch" placeholder="Search emoji or category..." oninput="renderSymbols()">
+<div class="tabs" id="categoryTabs">
+<button onclick="chooseCategory('All',this)">All</button>
+<button class="secondary" onclick="chooseCategory('Smileys',this)">Smileys</button>
+<button class="secondary" onclick="chooseCategory('Hearts',this)">Hearts</button>
+<button class="secondary" onclick="chooseCategory('Animals',this)">Animals</button>
+<button class="secondary" onclick="chooseCategory('Nature',this)">Nature</button>
+<button class="secondary" onclick="chooseCategory('Food',this)">Food</button>
+<button class="secondary" onclick="chooseCategory('Sports',this)">Sports</button>
+<button class="secondary" onclick="chooseCategory('Travel',this)">Travel</button>
+<button class="secondary" onclick="chooseCategory('Objects',this)">Objects</button>
+<button class="secondary" onclick="chooseCategory('Symbols',this)">Symbols</button>
+<button class="secondary" onclick="chooseCategory('Decorations',this)">Decorations</button>
+</div>
+<p class="muted">যেকোনো ইমোজিতে চাপ দিলে লেখার সঙ্গে যুক্ত হবে।</p>
+<div class="symbolGrid" id="symbolGrid"></div>
+</section>
+
+<section class="panel">
+<h2>❤️ Saved Designs</h2>
+<div id="savedList"></div>
+<button class="danger" onclick="clearSaved()">Clear All Saved</button>
+</section>
+</div>
+<footer style="text-align:center;color:#8496c4;padding:20px">STYLE MARKA • Create Your Own Stylish World</footer>
+
+<script>
+const upper=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"],lower=[..."abcdefghijklmnopqrstuvwxyz"];
+const gothicU=[..."𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ"];
+const gothicL=[..."𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷"];
+const boldGothicU=[..."𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅"];
+const boldGothicL=[..."𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟"];
+const maps={
+boldU:[..."𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭"],
+boldL:[..."𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇"],
+italicU:[..."𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍"],
+italicL:[..."𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧"],
+doubleU:[..."𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ"],
+doubleL:[..."𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫"],
+monoU:[..."𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉"],
+monoL:[..."𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣"]
+};
+
+function convertLetters(text,mode){
+ if(mode==="normal"||mode==="script")return text;
+ if(mode==="italic")mode="italic";
+ if(mode==="bolditalic")return [...text].map(c=>{
+  let i=upper.indexOf(c);if(i>=0)return [..."𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁"][i];
+  i=lower.indexOf(c);return i>=0?[..."𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛"][i]:c;
+ }).join("");
+ if(mode==="fraktur"||mode==="frakturBold"){
+  return [...text].map(c=>{
+   let i=upper.indexOf(c);if(i>=0)return (mode==="fraktur"?gothicU:boldGothicU)[i];
+   i=lower.indexOf(c);return i>=0?(mode==="fraktur"?gothicL:boldGothicL)[i]:c;
+  }).join("");
+ }
+ if(mode==="circled")return [...text].map(c=>{
+  let i=upper.indexOf(c);if(i>=0)return String.fromCodePoint(0x24B6+i);
+  i=lower.indexOf(c);if(i>=0)return String.fromCodePoint(0x24D0+i);
+  return c;
+ }).join("");
+ if(mode==="squared")return [...text].map(c=>{
+  let i=upper.indexOf(c.toUpperCase());
+  const sq=[..."🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉"];
+  return i>=0?sq[i]:c;
+ }).join("");
+ let key=mode==="bold"?"bold":mode;
+ return [...text].map(c=>{
+  let i=upper.indexOf(c);if(i>=0)return (key==="italic"?maps.italicU:key==="mono"?maps.monoU:maps.boldU)[i];
+  i=lower.indexOf(c);return i>=0?(key==="italic"?maps.italicL:key==="mono"?maps.monoL:maps.boldL)[i]:c;
+ }).join("");
+}
+
+const $=id=>document.getElementById(id);
+function getStyledText(){return convertLetters($("mainText").value,$("fontStyle").value)}
+function updatePreview(){
+ const p=$("previewText"),mode=$("colorMode").value,c=$("textColor").value,c2=$("secondColor").value;
+ p.textContent=getStyledText()||"Your Text Here";
+ p.style.fontSize=$("fontSize").value+"px";
+ p.style.transform=`rotate(${$("rotation").value}deg)`;
+ p.style.textShadow=$("shadow").value;
+ p.style.webkitTextStroke=$("outline").value==="none"?"0":$("outline").value;
+ p.style.background="none";p.style.webkitBackgroundClip="border-box";p.style.color=c;
+ if(mode==="gradient"||mode==="rainbow"){
+  p.style.background=mode==="gradient"?`linear-gradient(90deg,${c},${c2})`:"linear-gradient(90deg,red,orange,yellow,lime,cyan,blue,violet)";
+  p.style.webkitBackgroundClip="text";p.style.backgroundClip="text";p.style.color="transparent";
+ }
+ $("previewBox").style.background=$("bgColor").value;
+}
+function pickColor(c){$("textColor").value=c;$("colorMode").value="solid";updatePreview()}
+function copyText(){
+ const text=getStyledText();
+ if(!text){alert("আগে কিছু লিখুন");return}
+ if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(text).then(()=>alert("Copied!")).catch(()=>fallbackCopy(text));
+ }else fallbackCopy(text);
+}
+function fallbackCopy(text){
+ const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();
+ try{document.execCommand("copy");alert("Copied!")}catch(e){alert("Copy করা যায়নি")}
+ t.remove();
+}
+function saveFavorite(){
+ let list=JSON.parse(localStorage.getItem("styleMarkaSaved")||"[]");
+ list.unshift({text:getStyledText(),date:new Date().toLocaleString()});
+ localStorage.setItem("styleMarkaSaved",JSON.stringify(list.slice(0,100)));
+ renderSaved();alert("Saved!");
+}
+function renderSaved(){
+ let list=JSON.parse(localStorage.getItem("styleMarkaSaved")||"[]");
+ $("savedList").innerHTML="";
+ if(!list.length){$("savedList").innerHTML='<p class="muted">এখনো কোনো ডিজাইন সেভ করা হয়নি।</p>';return}
+ list.forEach((item,i)=>{
+  const div=document.createElement("div");div.className="savedItem";
+  const txt=document.createElement("div");txt.className="savedText";txt.textContent=item.text;
+  const info=document.createElement("small");info.className="muted";info.textContent=item.date;
+  const b=document.createElement("button");b.textContent="Copy";b.onclick=()=>copySaved(item.text);
+  const del=document.createElement("button");del.textContent="Delete";del.className="danger";del.style.marginLeft="7px";del.onclick=()=>deleteSaved(i);
+  div.append(txt,info,document.createElement("br"),b,del);$("savedList").appendChild(div);
+ });
+}
+function copySaved(t){fallbackCopy(t)}
+function deleteSaved(i){
+ let list=JSON.parse(localStorage.getItem("styleMarkaSaved")||"[]");list.splice(i,1);
+ localStorage.setItem("styleMarkaSaved",JSON.stringify(list));renderSaved();
+}
+function clearSaved(){if(confirm("সব সেভ করা ডিজাইন মুছে ফেলবেন?")){localStorage.removeItem("styleMarkaSaved");renderSaved()}}
+function shareText(){
+ const text=getStyledText();
+ if(navigator.share)navigator.share({text}).catch(()=>{});
+ else fallbackCopy(text);
+}
+function downloadSVG(){
+ const text=getStyledText()||"Your Text";
+ const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const color=$("textColor").value,mode=$("colorMode").value,c2=$("secondColor").value;
+ const fill=mode==="gradient"?'url(#g)':mode==="rainbow"?'url(#r)':color;
+ const defs=`<defs><linearGradient id="g"><stop stop-color="${color}"/><stop offset="1" stop-color="${c2}"/></linearGradient><linearGradient id="r"><stop stop-color="red"/><stop offset=".17" stop-color="orange"/><stop offset=".34" stop-color="yellow"/><stop offset=".5" stop-color="lime"/><stop offset=".67" stop-color="cyan"/><stop offset=".84" stop-color="blue"/><stop offset="1" stop-color="violet"/></linearGradient></defs>`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="350"><rect width="100%" height="100%" fill="${$("bgColor").value}"/>${defs}<text x="500" y="175" text-anchor="middle" dominant-baseline="middle" font-size="${$("fontSize").value}" font-weight="bold" fill="${fill}" transform="rotate(${$("rotation").value} 500 175)">${esc(text)}</text></svg>`;
+ const blob=new Blob([svg],{type:"image/svg+xml"}),url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="style-marka.svg";a.click();URL.revokeObjectURL(url);
+}
+
+/* Emoji and symbol data */
+const collections={
+Smileys:"😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😍 🥰 😘 😗 😚 😋 😛 😜 🤪 😎 🤓 🧐 🤔 🤗 🤭 🤫 🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 🤥 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤮 🥵 🥶 🥴 😵 🤯 🤠 🥳 🥸 😕 😟 🙁 ☹️ 😮 😯 😲 😳 🥺 😦 😭 😢 😥 😰 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 👿 💀 ☠️ 🤡 👻 👽 🤖 💩 😺 😸 😹 😻 😼",
+Hearts:"❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 🩷 🩵 🩶 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ♥️ ♡ ღ ❥ 💌 💋",
+Animals:"🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐻‍❄️ 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🙈 🙉 🙊 🐔 🐧 🐦 🐤 🦆 🦅 🦉 🦇 🐺 🐴 🦄 🐝 🐛 🦋 🐌 🐞 🐜 🪰 🦟 🪲 🪳 🕷️ 🦂 🐢 🐍 🦎 🦖 🦕 🐙 🦑 🦐 🦞 🦀 🐡 🐠 🐟 🐬 🐳 🦈 🐊 🐘 🦒 🦓 🦍 🦛 🦏 🐪 🐫 🦘 🦬 🐃 🐄 🐎 🐖 🐑 🦙 🐐 🦌 🦮 🐓 🦃 🦚 🦜",
+Nature:"🌸 💮 🏵️ 🌹 🥀 🌺 🌻 🌼 🌷 🪻 🌱 🪴 🌲 🌳 🌴 🌵 🌾 🌿 ☘️ 🍀 🍁 🍂 🍃 🌍 🌎 🌏 🌕 🌙 🌛 ⭐ 🌟 ✨ ⚡ 🔥 🌈 ☀️ 🌤️ ⛅ 🌧️ ⛈️ ❄️ ☃️ 🌊 💧 💦 ☔ 🌪️ 🌫️",
+Food:"🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶️ 🌽 🥕 🧄 🧅 🥔 🍠 🥐 🥯 🍞 🥖 🥨 🧀 🥚 🍳 🧈 🥞 🧇 🥓 🥩 🍗 🍖 🌭 🍔 🍟 🍕 🫓 🥪 🥙 🧆 🌮 🌯 🥗 🍝 🍜 🍲 🍛 🍣 🍱 🥟 🍤 🍚 🍙 🍘 🍥 🥠 🍢 🍡 🍧 🍨 🍦 🥧 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 ☕ 🧋 🥤 🧃 🥛 🍵",
+Sports:"⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🥏 🎱 🪀 🏓 🏸 🏒 🏑 🥍 🏏 🪃 🥊 🥋 🥅 ⛳ ⛸️ 🎣 🤿 🎽 🎿 🛷 🥌 🏆 🥇 🥈 🥉 🏅 🎖️ 🎮",
+Travel:"🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🛻 🚚 🚛 🚜 🏍️ 🛵 🚲 🛴 🚂 🚆 🚇 🚊 ✈️ 🛫 🛬 🚀 🛸 🚁 ⛵ 🚤 🛥️ 🚢 ⚓ 🏝️ 🏖️ 🏕️ ⛺ 🏔️ 🗻 🏜️ 🏙️ 🌆 🌃 🏠 🏡 🏢 🏰 🗼 🗽 🕌 🛕",
+Objects:"⌚ 📱 💻 ⌨️ 🖥️ 🖨️ 🖱️ 💽 💾 💿 📷 📸 📹 🎥 📺 📻 🎙️ 🎧 🎤 🔋 🔌 💡 🔦 🕯️ 🧯 🛒 🎁 🎈 🎀 🎉 🎊 📦 📚 📖 ✏️ 🖊️ 📝 📌 📍 ✂️ 🔒 🔓 🔑 🗝️ 🛠️ ⚙️ 🔧 🔨 🧲 🧪 💊 🩹",
+Symbols:"★ ☆ ✦ ✧ ✩ ✪ ✫ ✬ ✭ ✮ ✯ ✰ ✱ ✲ ✳ ✴ ✵ ✶ ✷ ✸ ✹ ✺ ✻ ✼ ✽ ✾ ✿ ❀ ❁ ❂ ❃ ❄ ❅ ❆ ❇ ❈ ❉ ❊ ❋ ♡ ♥ ❤ ❥ ❣ ღ ۵ დ ☯ ☮ ☪ ✝ ✡ ☦ ☸ ⚛ ☢ ☣ ♻ ⚜ ⚓ ⚡ ☀ ☁ ☂ ☃ ☄ ♠ ♣ ♦ ♤ ♧ ♢ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ✓ ✔ ✕ ✖ ✗ ✘ ❌ ⭕ ❗ ❓ ‼ ⁉ ⬆ ⬇ ⬅ ➡ ↗ ↘ ↙ ↖ ⇧ ⇩ ⇦ ⇨ ➤ ➜ ➳ ➵ ➸ ➺ ➻ ➼ ➽ ➾ ⟡ ⟢ ⟣ ⟤ ⟥ ∞ ≈ ≠ ≤ ≥ ± ÷ × √ ∑ ∆ π Ω µ § ¶ © ® ™ @ # & % $ € £ ¥ ₿",
+Decorations:"꧁ ꧂ ༺ ༻ ༒ ࿐ ࿇ ࿔ ࿓ ࿕ ࿖ ࿗ ࿘ ࿙ ࿚ 𓆩 𓆪 𓂀 𓆉 𓃠 𓃰 𓅓 𓇼 𓆏 𓍯 𓋜 𓊈 𓊉 𓊝 𓍢 𓏲 𓏴 𓏵 𓏶 𓏺 𓐍 𓐏 𓐑 𓐓 𓐕 𓐖 𓐗 𓐘 𓐙 𓐚 𓐛 𓐜 𓐝 𓐞 𓐟 𓐠 𓐡 𓐢 𓐣 𓐤 𓐥 𓐦 𓐧 𓐨 𓐩 𓐪 𓐫 𓐬 𓐭 𓐮 𓐯"
+};
+
+let currentCategory="All";
+function chooseCategory(category,btn){
+ currentCategory=category;
+ document.querySelectorAll("#categoryTabs button").forEach(b=>b.classList.remove("activeTab"));
+ btn.classList.add("activeTab");renderSymbols();
+}
+function renderSymbols(){
+ const q=$("symbolSearch").value.toLowerCase().trim(),grid=$("symbolGrid");
+ grid.innerHTML="";
+ let entries=[];
+ Object.entries(collections).forEach(([category,str])=>{
+  if(currentCategory!=="All"&&category!==currentCategory)return;
+  str.split(" ").filter(Boolean).forEach(emoji=>entries.push({emoji,category}));
+ });
+ entries=entries.filter(x=>!q||x.emoji.includes(q)||x.category.toLowerCase().includes(q));
+ entries.forEach(x=>{
+  const b=document.createElement("button");b.className="symbolItem";
+  b.textContent=x.emoji;
+  const small=document.createElement("small");small.textContent=x.category;b.appendChild(small);
+  b.onclick=()=>insertEmoji(x.emoji);grid.appendChild(b);
+ });
+ if(!entries.length)grid.innerHTML='<p class="muted">কোনো ফলাফল পাওয়া যায়নি।</p>';
+}
+function insertEmoji(emoji){
+ const t=$("mainText"),start=t.selectionStart,end=t.selectionEnd;
+ t.value=t.value.slice(0,start)+emoji+t.value.slice(end);
+ t.focus();t.selectionStart=t.selectionEnd=start+emoji.length;updatePreview();
+}
+renderSymbols();renderSaved();updatePreview();
+</script>
+</body>
+</html>
